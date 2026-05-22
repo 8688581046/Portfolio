@@ -1,245 +1,1106 @@
-// App.jsx
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Y. Nikhitha — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Outfit:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06080f;
+    --surface: #0d1117;
+    --card: #111827;
+    --border: rgba(99,202,183,0.15);
+    --accent: #63cab7;
+    --accent2: #e8c86d;
+    --text: #e8eaf0;
+    --muted: #7a8494;
+    --glow: rgba(99,202,183,0.12);
+  }
 
-import React from "react";
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-export default function App() {
-  return (
-    <div className="bg-slate-950 text-white min-h-screen font-sans">
-      
-      {/* Navbar */}
-      <nav className="flex justify-between items-center px-10 py-5 border-b border-slate-800 sticky top-0 bg-slate-950 z-50">
-        <h1 className="text-2xl font-bold text-cyan-400">
-          Nikhitha Portfolio
-        </h1>
+  html { scroll-behavior: smooth; }
 
-        <ul className="flex gap-6 text-sm">
-          <li><a href="#about" className="hover:text-cyan-400">About</a></li>
-          <li><a href="#skills" className="hover:text-cyan-400">Skills</a></li>
-          <li><a href="#projects" className="hover:text-cyan-400">Projects</a></li>
-          <li><a href="#contact" className="hover:text-cyan-400">Contact</a></li>
-        </ul>
-      </nav>
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
 
-      {/* Hero Section */}
-      <section className="flex flex-col justify-center items-center text-center h-screen px-6">
-        <h2 className="text-5xl md:text-7xl font-bold mb-6">
-          Hi, I'm <span className="text-cyan-400">Nikhitha</span>
-        </h2>
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
 
-        <p className="text-slate-300 text-lg md:text-2xl max-w-2xl leading-relaxed">
-          BTech CSE Student | Java & DSA Enthusiast | Frontend Developer
-        </p>
+  /* ── CURSOR GLOW ── */
+  .cursor-glow {
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,202,183,0.06) 0%, transparent 70%);
+    position: fixed;
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+    transition: left 0.15s ease, top 0.15s ease;
+    z-index: 1;
+  }
 
-        <div className="mt-8 flex gap-4">
-          <a
-            href="#projects"
-            className="bg-cyan-500 hover:bg-cyan-600 px-6 py-3 rounded-xl font-semibold transition"
-          >
-            View Projects
-          </a>
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(6,8,15,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    animation: slideDown 0.6s ease forwards;
+  }
 
-          <a
-            href="/resume.pdf"
-            className="border border-cyan-400 hover:bg-cyan-400 hover:text-black px-6 py-3 rounded-xl font-semibold transition"
-          >
-            Download Resume
-          </a>
-        </div>
-      </section>
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
 
-      {/* About */}
-      <section id="about" className="px-10 py-20">
-        <h2 className="text-4xl font-bold text-cyan-400 mb-10">About Me</h2>
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
 
-        <div className="bg-slate-900 p-8 rounded-2xl shadow-lg">
-          <p className="text-slate-300 leading-8 text-lg">
-            Motivated Computer Science student with strong foundations in
-            Data Structures, Algorithms, Java, and Web Development.
-            Passionate about software engineering, competitive programming,
-            frontend development, and continuous learning.
-          </p>
-        </div>
-      </section>
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 6rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
 
-      {/* Skills */}
-      <section id="skills" className="px-10 py-20 bg-slate-900">
-        <h2 className="text-4xl font-bold text-cyan-400 mb-10">Skills</h2>
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 50%, rgba(99,202,183,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 20%, rgba(232,200,109,0.05) 0%, transparent 50%);
+  }
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {[
-            "Java",
-            "DSA",
-            "C Language",
-            "HTML",
-            "CSS",
-            "JavaScript",
-            "Oracle",
-            "Unity",
-            "Machine Learning",
-            "Cloud Computing",
-          ].map((skill, index) => (
-            <div
-              key={index}
-              className="bg-slate-800 p-6 rounded-2xl text-center hover:scale-105 transition duration-300"
-            >
-              <h3 className="text-xl font-semibold">{skill}</h3>
-            </div>
-          ))}
-        </div>
-      </section>
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 70%);
+  }
 
-      {/* Projects */}
-      <section id="projects" className="px-10 py-20">
-        <h2 className="text-4xl font-bold text-cyan-400 mb-10">Projects</h2>
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    max-width: 860px;
+  }
 
-        <div className="grid md:grid-cols-2 gap-8">
+  .hero-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s 0.2s both;
+  }
 
-          {/* Project 1 */}
-          <div className="bg-slate-900 p-8 rounded-2xl shadow-lg hover:shadow-cyan-500/20 transition">
-            <h3 className="text-2xl font-bold mb-4">
-              Department Portfolio Website
-            </h3>
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.4s both;
+  }
 
-            <p className="text-slate-300 leading-7">
-              Developed an official department portfolio website during
-              internship at NITTTR Chennai using HTML, CSS, and JavaScript.
-            </p>
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
 
-            <div className="mt-4 flex gap-3 flex-wrap">
-              <span className="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full">
-                HTML
-              </span>
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    animation: fadeUp 0.8s 0.6s both;
+  }
 
-              <span className="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full">
-                CSS
-              </span>
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.8s both;
+  }
 
-              <span className="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full">
-                JavaScript
-              </span>
-            </div>
-          </div>
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+  }
 
-          {/* Project 2 */}
-          <div className="bg-slate-900 p-8 rounded-2xl shadow-lg hover:shadow-cyan-500/20 transition">
-            <h3 className="text-2xl font-bold mb-4">
-              3D Game Designing
-            </h3>
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+  }
+  .btn-primary:hover {
+    background: #7ee8d4;
+    box-shadow: 0 0 30px rgba(99,202,183,0.4);
+    transform: translateY(-2px);
+  }
 
-            <p className="text-slate-300 leading-7">
-              Designed and developed a 3D game using Unity with interactive
-              gameplay mechanics, collision detection, player movement,
-              and scoring logic.
-            </p>
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .btn-outline:hover {
+    background: var(--glow);
+    transform: translateY(-2px);
+  }
 
-            <div className="mt-4 flex gap-3 flex-wrap">
-              <span className="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full">
-                Unity
-              </span>
+  /* ── FLOATING AVATAR ── */
+  .avatar-wrap {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: floatAvatar 6s ease-in-out infinite, fadeUp 1s 0.3s both;
+    display: none;
+  }
 
-              <span className="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full">
-                Game Development
-              </span>
-            </div>
-          </div>
+  @media(min-width: 1100px) { .avatar-wrap { display: block; } }
 
-        </div>
-      </section>
+  .avatar-ring {
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(99,202,183,0.3);
+    display: grid; place-items: center;
+    position: relative;
+  }
 
-      {/* Achievements */}
-      <section className="px-10 py-20 bg-slate-900">
-        <h2 className="text-4xl font-bold text-cyan-400 mb-10">
-          Achievements
-        </h2>
+  .avatar-ring::before {
+    content: '';
+    position: absolute; inset: -15px;
+    border-radius: 50%;
+    border: 1px solid rgba(99,202,183,0.12);
+    animation: spinRing 8s linear infinite;
+  }
 
-        <div className="space-y-6">
-          {[
-            "Academic Topper with CGPA 9.95 during First Year",
-            "Third Place – National Level Article Presentation",
-            "First Place – PPT Presentation on Applications of Mathematics",
-            "NPTEL Big Data Computing – Scored 91%",
-          ].map((item, index) => (
-            <div
-              key={index}
-              className="bg-slate-800 p-6 rounded-xl"
-            >
-              {item}
-            </div>
-          ))}
-        </div>
-      </section>
+  .avatar-ring::after {
+    content: '';
+    position: absolute; inset: -30px;
+    border-radius: 50%;
+    border: 1px dashed rgba(232,200,109,0.15);
+    animation: spinRing 14s linear infinite reverse;
+  }
 
-      {/* Education */}
-      <section className="px-10 py-20">
-        <h2 className="text-4xl font-bold text-cyan-400 mb-10">
-          Education
-        </h2>
+  .avatar-inner {
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(99,202,183,0.15) 0%, rgba(232,200,109,0.1) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--accent);
+    font-style: italic;
+    border: 1px solid rgba(99,202,183,0.2);
+    overflow: hidden;
+    position: relative;
+  }
 
-        <div className="space-y-8">
+  .avatar-inner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(99,202,183,0.2) 0%, transparent 60%);
+  }
 
-          <div className="bg-slate-900 p-6 rounded-2xl">
-            <h3 className="text-2xl font-semibold">
-              BTech – Computer Science Engineering
-            </h3>
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(13,17,23,0.6);
+    animation: fadeUp 0.8s 1s both;
+  }
 
-            <p className="text-slate-300 mt-2">
-              Madanapalle Institute of Technology & Science
-            </p>
+  .stat { text-align: center; }
+  .stat-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
 
-            <p className="text-cyan-400 mt-2">
-              CGPA: 9.66
-            </p>
-          </div>
+  /* ── SECTIONS ── */
+  section { padding: 6rem 3rem; }
 
-          <div className="bg-slate-900 p-6 rounded-2xl">
-            <h3 className="text-2xl font-semibold">
-              Intermediate
-            </h3>
+  .section-header {
+    display: flex; align-items: center; gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
 
-            <p className="text-slate-300 mt-2">
-              Sri Chaitanya Junior College
-            </p>
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
 
-            <p className="text-cyan-400 mt-2">
-              Percentage: 98%
-            </p>
-          </div>
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
 
-        </div>
-      </section>
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
 
-      {/* Contact */}
-      <section id="contact" className="px-10 py-20 bg-slate-900">
-        <h2 className="text-4xl font-bold text-cyan-400 mb-10">
-          Contact Me
-        </h2>
+  /* ── ABOUT ── */
+  #about { background: var(--surface); }
 
-        <div className="bg-slate-800 p-8 rounded-2xl max-w-2xl">
-          <p className="mb-4">
-            📧 Email: reddynikhitha@gmail.com
-          </p>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
 
-          <p className="mb-4">
-            📱 Phone: +91 8688581046
-          </p>
+  @media(max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
 
-          <p>
-            🔗 LinkedIn:
-            <a
-              href="https://www.linkedin.com"
-              target="_blank"
-              className="text-cyan-400 ml-2"
-            >
-              Visit Profile
-            </a>
-          </p>
-        </div>
-      </section>
+  .about-text p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    font-size: 1.05rem;
+  }
 
-      {/* Footer */}
-      <footer className="text-center py-6 border-t border-slate-800 text-slate-400">
-        © 2026 Nikhitha Portfolio. All rights reserved.
-      </footer>
+  .about-text p strong { color: var(--text); font-weight: 600; }
+
+  .info-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+
+  .info-list li {
+    display: flex; align-items: center; gap: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .info-list li:hover { border-color: var(--accent); transform: translateX(6px); }
+  .info-list li span:first-child { color: var(--accent); min-width: 20px; text-align: center; }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .skill-card.visible {
+    animation: fadeUp 0.6s forwards;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .skill-card:hover { border-color: rgba(99,202,183,0.4); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+  .skill-card:hover::before { transform: scaleX(1); }
+
+  .skill-icon {
+    font-size: 1.8rem; margin-bottom: 1rem;
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .skill-name {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background: rgba(99,202,183,0.08);
+    border: 1px solid rgba(99,202,183,0.2);
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--surface); }
+
+  .timeline { position: relative; padding-left: 2rem; }
+
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 3rem 2rem;
+    opacity: 0; transform: translateX(-20px);
+    transition: all 0.6s;
+  }
+
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+  .timeline-dot {
+    position: absolute; left: -6px; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(99,202,183,0.5);
+  }
+
+  .timeline-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-sub { color: var(--muted); font-size: 0.9rem; }
+
+  .timeline-score {
+    display: inline-block;
+    margin-top: 0.7rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    color: var(--accent2);
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: all 0.4s;
+    opacity: 0; transform: translateY(30px);
+    position: relative; overflow: hidden;
+  }
+
+  .project-card.visible { animation: fadeUp 0.6s forwards; }
+
+  .project-card:hover { border-color: rgba(232,200,109,0.4); transform: translateY(-6px); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+
+  .project-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(99,202,183,0.1);
+    position: absolute; top: 1rem; right: 1.5rem;
+    line-height: 1;
+  }
+
+  .project-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+
+  .project-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.7rem; }
+
+  .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.2rem; }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements { background: var(--surface); }
+
+  .achievements-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .achievement-item {
+    display: flex; align-items: flex-start; gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: all 0.3s;
+    opacity: 0; transform: translateX(-20px);
+  }
+
+  .achievement-item.visible { animation: fadeRight 0.5s forwards; }
+  .achievement-item:hover { border-color: var(--accent2); transform: translateX(6px); }
+
+  .achievement-icon {
+    font-size: 1.5rem; flex-shrink: 0;
+    width: 48px; height: 48px;
+    display: grid; place-items: center;
+    background: rgba(232,200,109,0.08);
+    border-radius: 8px;
+    border: 1px solid rgba(232,200,109,0.2);
+  }
+
+  .achievement-text strong { display: block; font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .achievement-text span { color: var(--muted); font-size: 0.85rem; }
+
+  /* ── CERTIFICATIONS ── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+    text-align: center;
+    opacity: 0; transform: scale(0.95);
+  }
+
+  .cert-card.visible { animation: fadeScale 0.5s forwards; }
+  .cert-card:hover { border-color: var(--accent); box-shadow: 0 0 30px var(--glow); }
+
+  .cert-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .cert-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.4rem; }
+  .cert-sub { color: var(--muted); font-size: 0.8rem; }
+  .cert-score {
+    display: inline-block; margin-top: 0.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: rgba(99,202,183,0.08);
+    border: 1px solid rgba(99,202,183,0.2);
+    padding: 0.2rem 0.6rem;
+    border-radius: 50px;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    text-align: center;
+    padding: 6rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(99,202,183,0.05) 0%, transparent 70%);
+  }
+
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+
+  .contact-sub { color: var(--muted); max-width: 480px; margin: 0 auto 3rem; line-height: 1.7; position: relative; z-index: 1; }
+
+  .contact-links {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem;
+    position: relative; z-index: 1;
+  }
+
+  .contact-link {
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 1rem 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    background: var(--glow);
+    transform: translateY(-3px);
+    color: var(--accent);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  footer span { color: var(--accent); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeRight {
+    from { opacity: 0; transform: translateX(-20px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeScale {
+    from { opacity: 0; transform: scale(0.92); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes floatAvatar {
+    0%, 100% { transform: translateY(-50%) translateX(0); }
+    50%       { transform: translateY(-50%) translateX(-12px); }
+  }
+
+  @keyframes spinRing {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.1); }
+  }
+
+  @keyframes typewriter {
+    from { width: 0; }
+    to   { width: 100%; }
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .typewriter {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid var(--accent);
+    animation: typewriter 2.5s steps(30) 1.5s both, blink 0.8s infinite 1.5s;
+  }
+
+  /* ── PROGRESS BARS ── */
+  .skill-bar-wrap { margin-top: 1rem; }
+  .skill-bar-label { display: flex; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); margin-bottom: 0.4rem; }
+  .skill-bar { height: 3px; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; }
+  .skill-bar-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--accent), var(--accent2)); width: 0; transition: width 1.2s ease 0.3s; }
+
+  /* ── SCROLL HINT ── */
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: fadeUp 0.8s 1.2s both;
+  }
+  .scroll-hint span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollLine 1.5s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+    50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+    51%  { transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 600px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 5rem 1.5rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">N.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">BTech CSE &bull; 2023–2027</div>
+    <h1 class="hero-name">Y. <em>Nikhitha</em></h1>
+    <p class="hero-sub">
+      <span class="typewriter">Software Developer &amp; Competitive Programmer</span>
+    </p>
+    <p class="hero-sub" style="animation-delay:0.2s;">
+      Turning algorithms into elegant solutions. Passionate about code, driven by curiosity.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
     </div>
-  );
-}
+  </div>
+
+  <!-- Decorative avatar -->
+  <div class="avatar-wrap">
+    <div class="avatar-ring">
+      <div class="avatar-inner">N</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-val" data-count="9.78">0</div>
+    <div class="stat-label">CGPA</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val" data-count="99.66">0</div>
+    <div class="stat-label">Matric Score (%)</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val" data-count="98">0</div>
+    <div class="stat-label">Intermediate (%)</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val" data-count="91">0</div>
+    <div class="stat-label">NPTEL Score (%)</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val" data-count="5">0</div>
+    <div class="stat-label">Achievements</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm <strong>Y. Nikhitha</strong>, a Computer Science Engineering student at <strong>Madanapalle Institute of Technology &amp; Science</strong>, driven by a deep passion for software development and problem-solving.</p>
+      <p>With a stellar CGPA of <strong>9.78</strong> and a track record of academic excellence, I combine strong technical foundations in data structures, algorithms, and multi-paradigm programming with practical project experience.</p>
+      <p>From developing department portfolio websites during my internship at <strong>NITTTR Chennai</strong> to building 3D games with Unity — I love turning ideas into functional, impactful solutions.</p>
+    </div>
+    <ul class="info-list">
+      <li><span>📍</span><span>Udaygiri, Nellore District, Andhra Pradesh</span></li>
+      <li><span>📧</span><span>nikki9@gmail.com</span></li>
+      <li><span>📞</span><span>8688581046</span></li>
+      <li><span>🎂</span><span>25 August 2005</span></li>
+      <li><span>🌐</span><span>English &amp; Telugu</span></li>
+      <li><span>📚</span><span>Reading &amp; Writing (Hobbies)</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">Programming Languages</div>
+      <div style="color:var(--muted);font-size:0.85rem;">Core languages for competitive programming and software development.</div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>C</span><span>90%</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="90"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Java</span><span>85%</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Python</span><span>65%</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="65"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">Web Development</div>
+      <div style="color:var(--muted);font-size:0.85rem;">Frontend development with modern web technologies.</div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>HTML</span><span>88%</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>CSS</span><span>82%</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="82"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>JavaScript</span><span>75%</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="75"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">Data &amp; Algorithms</div>
+      <div style="color:var(--muted);font-size:0.85rem;">Strong grasp of core CS concepts and database systems.</div>
+      <div class="skill-tags">
+        <span class="tag">Data Structures</span>
+        <span class="tag">Algorithms</span>
+        <span class="tag">Oracle DB</span>
+        <span class="tag">Big Data</span>
+        <span class="tag">Problem Solving</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🧠</div>
+      <div class="skill-name">Interpersonal Skills</div>
+      <div style="color:var(--muted);font-size:0.85rem;">Beyond code — collaboration, leadership, and communication.</div>
+      <div class="skill-tags">
+        <span class="tag">Leadership</span>
+        <span class="tag">Time Management</span>
+        <span class="tag">Decision Making</span>
+        <span class="tag">Analytical Thinking</span>
+        <span class="tag">Communication</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2023 — 2027</div>
+      <div class="timeline-title">B.Tech in Computer Science Engineering</div>
+      <div class="timeline-sub">Madanapalle Institute of Technology &amp; Science, Kadiri Road, Andhra Pradesh</div>
+      <div class="timeline-score">9.78 CGPA</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2021 — 2023</div>
+      <div class="timeline-title">Intermediate (MPC)</div>
+      <div class="timeline-sub">Sri Chaitanya Junior College, Nellore, Andhra Pradesh</div>
+      <div class="timeline-score">98%</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2020 — 2021</div>
+      <div class="timeline-title">Secondary School Certificate (SSC)</div>
+      <div class="timeline-sub">Sri Siddartha EM High School, Duttalur, Andhra Pradesh</div>
+      <div class="timeline-score">99.66%</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Projects &amp; Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-icon">🌐</div>
+      <div class="project-title">Department Portfolio Website</div>
+      <div class="project-desc">Designed and developed an official department portfolio website during a 1-month internship at NITTTR Chennai. Led frontend development in a team of 3.</div>
+      <div class="skill-tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">NITTTR Chennai</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-icon">🎮</div>
+      <div class="project-title">3D Game Design</div>
+      <div class="project-desc">Designed and developed a 3D game using Unity with interactive gameplay mechanics. Implemented player movement, collision detection, scoring logic, and game controls.</div>
+      <div class="skill-tags">
+        <span class="tag">Unity</span><span class="tag">Game Dev</span><span class="tag">3D Design</span><span class="tag">C#</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Achievements</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="achievements-list">
+    <div class="achievement-item">
+      <div class="achievement-icon">🥈</div>
+      <div class="achievement-text">
+        <strong>2nd Place — Pen to Podium (National Level)</strong>
+        <span>Article Presentation on "Plastic Alternatives for a Sustainable Future"</span>
+      </div>
+    </div>
+    <div class="achievement-item">
+      <div class="achievement-icon">🏆</div>
+      <div class="achievement-text">
+        <strong>Academic Topper — CGPA 9.95 (First Year BTech)</strong>
+        <span>Highest achiever in the department during first year of B.Tech program</span>
+      </div>
+    </div>
+    <div class="achievement-item">
+      <div class="achievement-icon">🥇</div>
+      <div class="achievement-text">
+        <strong>1st Place — PowerPoint Presentation on Applications of Mathematics</strong>
+        <span>Mathematics Day Celebrations 2023, Department of Mathematics, MITS</span>
+      </div>
+    </div>
+    <div class="achievement-item">
+      <div class="achievement-icon">✍️</div>
+      <div class="achievement-text">
+        <strong>2nd Place — School Level Essay Competition</strong>
+        <span>Organized by TATA Building India initiative</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">📊</div>
+      <div class="cert-title">NPTEL — Big Data Computing</div>
+      <div class="cert-sub">National Programme on Technology Enhanced Learning</div>
+      <div class="cert-score">Score: 91%</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">💻</div>
+      <div class="cert-title">Full Stack Development</div>
+      <div class="cert-sub">Web Club — Participation Certificate</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🎓</div>
+      <div class="cert-title">Web Development Internship</div>
+      <div class="cert-sub">NITTTR Chennai — Department Portfolio Project</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-title">Let's Connect</div>
+  <p class="contact-sub">Whether it's an opportunity, collaboration, or just a hello — my inbox is always open.</p>
+  <div class="contact-links">
+    <a href="mailto:nikki9@gmail.com" class="contact-link">
+      <span>✉️</span><span>nikki9@gmail.com</span>
+    </a>
+    <a href="tel:8688581046" class="contact-link">
+      <span>📞</span><span>+91 8688581046</span>
+    </a>
+    <a href="#" class="contact-link">
+      <span>💼</span><span>LinkedIn Profile</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Y. Nikhitha</span> &nbsp;·&nbsp; Designed with passion &nbsp;·&nbsp; <span>CSE '27 @ MITS</span>
+</footer>
+
+<script>
+  // Cursor glow
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+  });
+
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+
+        // Animate skill bars
+        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.skill-card, .project-card, .achievement-item, .cert-card, .timeline-item')
+    .forEach(el => observer.observe(el));
+
+  // Counter animation
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const els = entry.target.querySelectorAll('[data-count]');
+        els.forEach(el => {
+          const target = parseFloat(el.dataset.count);
+          const isFloat = target % 1 !== 0;
+          const duration = 1500;
+          const start = performance.now();
+          const animate = (now) => {
+            const prog = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - prog, 3);
+            const val = eased * target;
+            el.textContent = isFloat ? val.toFixed(2) : Math.round(val);
+            if (prog < 1) requestAnimationFrame(animate);
+            else el.textContent = isFloat ? target.toFixed(2) : target;
+          };
+          requestAnimationFrame(animate);
+        });
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.stats-bar').forEach(el => counterObserver.observe(el));
+
+  // Smooth nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
