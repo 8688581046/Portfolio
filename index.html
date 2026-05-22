@@ -1,0 +1,245 @@
+// App.jsx
+
+import React from "react";
+
+export default function App() {
+  return (
+    <div className="bg-slate-950 text-white min-h-screen font-sans">
+      
+      {/* Navbar */}
+      <nav className="flex justify-between items-center px-10 py-5 border-b border-slate-800 sticky top-0 bg-slate-950 z-50">
+        <h1 className="text-2xl font-bold text-cyan-400">
+          Nikhitha Portfolio
+        </h1>
+
+        <ul className="flex gap-6 text-sm">
+          <li><a href="#about" className="hover:text-cyan-400">About</a></li>
+          <li><a href="#skills" className="hover:text-cyan-400">Skills</a></li>
+          <li><a href="#projects" className="hover:text-cyan-400">Projects</a></li>
+          <li><a href="#contact" className="hover:text-cyan-400">Contact</a></li>
+        </ul>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="flex flex-col justify-center items-center text-center h-screen px-6">
+        <h2 className="text-5xl md:text-7xl font-bold mb-6">
+          Hi, I'm <span className="text-cyan-400">Nikhitha</span>
+        </h2>
+
+        <p className="text-slate-300 text-lg md:text-2xl max-w-2xl leading-relaxed">
+          BTech CSE Student | Java & DSA Enthusiast | Frontend Developer
+        </p>
+
+        <div className="mt-8 flex gap-4">
+          <a
+            href="#projects"
+            className="bg-cyan-500 hover:bg-cyan-600 px-6 py-3 rounded-xl font-semibold transition"
+          >
+            View Projects
+          </a>
+
+          <a
+            href="/resume.pdf"
+            className="border border-cyan-400 hover:bg-cyan-400 hover:text-black px-6 py-3 rounded-xl font-semibold transition"
+          >
+            Download Resume
+          </a>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="px-10 py-20">
+        <h2 className="text-4xl font-bold text-cyan-400 mb-10">About Me</h2>
+
+        <div className="bg-slate-900 p-8 rounded-2xl shadow-lg">
+          <p className="text-slate-300 leading-8 text-lg">
+            Motivated Computer Science student with strong foundations in
+            Data Structures, Algorithms, Java, and Web Development.
+            Passionate about software engineering, competitive programming,
+            frontend development, and continuous learning.
+          </p>
+        </div>
+      </section>
+
+      {/* Skills */}
+      <section id="skills" className="px-10 py-20 bg-slate-900">
+        <h2 className="text-4xl font-bold text-cyan-400 mb-10">Skills</h2>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            "Java",
+            "DSA",
+            "C Language",
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "Oracle",
+            "Unity",
+            "Machine Learning",
+            "Cloud Computing",
+          ].map((skill, index) => (
+            <div
+              key={index}
+              className="bg-slate-800 p-6 rounded-2xl text-center hover:scale-105 transition duration-300"
+            >
+              <h3 className="text-xl font-semibold">{skill}</h3>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Projects */}
+      <section id="projects" className="px-10 py-20">
+        <h2 className="text-4xl font-bold text-cyan-400 mb-10">Projects</h2>
+
+        <div className="grid md:grid-cols-2 gap-8">
+
+          {/* Project 1 */}
+          <div className="bg-slate-900 p-8 rounded-2xl shadow-lg hover:shadow-cyan-500/20 transition">
+            <h3 className="text-2xl font-bold mb-4">
+              Department Portfolio Website
+            </h3>
+
+            <p className="text-slate-300 leading-7">
+              Developed an official department portfolio website during
+              internship at NITTTR Chennai using HTML, CSS, and JavaScript.
+            </p>
+
+            <div className="mt-4 flex gap-3 flex-wrap">
+              <span className="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full">
+                HTML
+              </span>
+
+              <span className="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full">
+                CSS
+              </span>
+
+              <span className="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full">
+                JavaScript
+              </span>
+            </div>
+          </div>
+
+          {/* Project 2 */}
+          <div className="bg-slate-900 p-8 rounded-2xl shadow-lg hover:shadow-cyan-500/20 transition">
+            <h3 className="text-2xl font-bold mb-4">
+              3D Game Designing
+            </h3>
+
+            <p className="text-slate-300 leading-7">
+              Designed and developed a 3D game using Unity with interactive
+              gameplay mechanics, collision detection, player movement,
+              and scoring logic.
+            </p>
+
+            <div className="mt-4 flex gap-3 flex-wrap">
+              <span className="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full">
+                Unity
+              </span>
+
+              <span className="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full">
+                Game Development
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Achievements */}
+      <section className="px-10 py-20 bg-slate-900">
+        <h2 className="text-4xl font-bold text-cyan-400 mb-10">
+          Achievements
+        </h2>
+
+        <div className="space-y-6">
+          {[
+            "Academic Topper with CGPA 9.95 during First Year",
+            "Third Place – National Level Article Presentation",
+            "First Place – PPT Presentation on Applications of Mathematics",
+            "NPTEL Big Data Computing – Scored 91%",
+          ].map((item, index) => (
+            <div
+              key={index}
+              className="bg-slate-800 p-6 rounded-xl"
+            >
+              {item}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Education */}
+      <section className="px-10 py-20">
+        <h2 className="text-4xl font-bold text-cyan-400 mb-10">
+          Education
+        </h2>
+
+        <div className="space-y-8">
+
+          <div className="bg-slate-900 p-6 rounded-2xl">
+            <h3 className="text-2xl font-semibold">
+              BTech – Computer Science Engineering
+            </h3>
+
+            <p className="text-slate-300 mt-2">
+              Madanapalle Institute of Technology & Science
+            </p>
+
+            <p className="text-cyan-400 mt-2">
+              CGPA: 9.66
+            </p>
+          </div>
+
+          <div className="bg-slate-900 p-6 rounded-2xl">
+            <h3 className="text-2xl font-semibold">
+              Intermediate
+            </h3>
+
+            <p className="text-slate-300 mt-2">
+              Sri Chaitanya Junior College
+            </p>
+
+            <p className="text-cyan-400 mt-2">
+              Percentage: 98%
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="px-10 py-20 bg-slate-900">
+        <h2 className="text-4xl font-bold text-cyan-400 mb-10">
+          Contact Me
+        </h2>
+
+        <div className="bg-slate-800 p-8 rounded-2xl max-w-2xl">
+          <p className="mb-4">
+            📧 Email: reddynikhitha@gmail.com
+          </p>
+
+          <p className="mb-4">
+            📱 Phone: +91 8688581046
+          </p>
+
+          <p>
+            🔗 LinkedIn:
+            <a
+              href="https://www.linkedin.com"
+              target="_blank"
+              className="text-cyan-400 ml-2"
+            >
+              Visit Profile
+            </a>
+          </p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="text-center py-6 border-t border-slate-800 text-slate-400">
+        © 2026 Nikhitha Portfolio. All rights reserved.
+      </footer>
+    </div>
+  );
+}
